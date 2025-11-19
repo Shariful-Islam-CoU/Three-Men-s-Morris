@@ -1,0 +1,37 @@
+.header-nav {
+  display: flex;
+  align-items: center;
+  padding: 1rem;
+  background-color: #13e4fc;
+  color: white;
+  border-bottom: 2px solid #ddd;
+  justify-content: space-between;
+}
+
+.header-username {
+  font-size: clamp(1rem, 4vw, 2.5rem);
+  font-weight: bold;
+  margin-left: 20px;
+  margin-top: 10px;
+}
+
+.header-title {
+  font-size: clamp(1.5rem, 5vw, 3rem);
+  font-family: Georgia, 'Times New Roman', Times, serif;
+  text-align: center;
+}
+
+.header-nav ul {
+  list-style: none;
+  display: flex;
+  gap: 1rem;
+}
+
+.header-nav a {
+  color: white;
+  text-decoration: none;
+}
+
+.header-nav a:hover {
+  text-decoration: underline;
+}

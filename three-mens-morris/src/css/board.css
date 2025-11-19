@@ -1,0 +1,187 @@
+.right {
+  position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      overflow-y: auto;
+      background-color: rgb(205, 131, 4);
+
+    }
+
+
+
+    .opponent-name {
+      position: relative;
+      font-size: 1.5rem;
+      font-weight: bold;
+      margin-bottom: 20px;
+      text-align: center;
+      margin-top: 10px;
+    }
+
+    /* Scoreboard */
+    .scoreboard {
+      position: relative;
+      display: flex;
+      justify-content: space-around;
+      margin-bottom: 20px;
+      font-size: 1.2rem;
+      
+    }
+
+    .score {
+      text-align: center;
+    }
+    .timer1 {
+      font-size: 1.2rem;
+      font-weight: bold;
+      margin-top: 25px;
+      text-align: center;
+    }
+    .timer2 {
+      font-size: 1.2rem;
+      font-weight: bold;
+      margin-top: 25px;
+      text-align: center;
+    }
+
+    /* Morris board */
+    .board {
+  position: relative; /* Added for positioning context */
+  display: grid;
+  grid-template-columns: repeat(3, 100px);
+  grid-template-rows: repeat(3, 100px);
+  gap: 0;
+  justify-content: center;
+  align-items: center;
+  border: 4px solid #333;
+  background-color: rgb(156, 99, 1);
+  border-radius: 20px;
+  overflow: hidden; /* Ensures lines stay within rounded corners */
+}
+
+/* Lines container */
+.lines-container {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+ 
+}
+
+/* Base line styles */
+.line {
+  position: absolute;
+  background-color: #333;
+  opacity: 1;
+}
+
+/* Horizontal lines - centered at cell positions */
+.horizontal {
+  width: 200px; /* Distance between centers of first and last cell */
+  height: 20px;
+  left: 50px; /* Center of first cell in row */
+  transform: translateY(-50%); /* Center vertically */
+}
+.horizontal.top { top: 50px; }    /* Center of top row */
+.horizontal.middle { top: 150px; } /* Center of middle row */
+.horizontal.bottom { top: 250px; } /* Center of bottom row */
+
+/* Vertical lines - centered at cell positions */
+.vertical {
+  width: 20px;
+  height: 200px; /* Distance between centers of first and last cell */
+  top: 50px; /* Center of first cell in column */
+  transform: translateX(-50%); /* Center horizontally */
+  box-shadow: 1px 0 0 #333;
+}
+.vertical.left { left: 50px; }    /* Center of left column */
+.vertical.center { left: 150px; } /* Center of middle column */
+.vertical.right { left: 250px; }  /* Center of right column */
+
+/* Diagonal lines - centered at cell positions */
+.diagonal {
+  width: 283px; /* 200√2 ≈ 283px (distance between diagonal centers) */
+  height: 20px;
+  transform: translateY(-50%); /* Center vertically at starting point */
+}
+.diagonal.main {
+  top: 50px;    /* Center of top-left cell */
+  left: 50px;   /* Center of top-left cell */
+  transform-origin: top left;
+  transform: rotate(45deg) translateY(-50%);
+}
+.diagonal.anti {
+  top: 50px;    /* Center of top-right cell */
+  right: 50px;  /* Center of top-right cell */
+  transform-origin: top right;
+  transform: rotate(-45deg) translateY(-50%);
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* Cell styles (unchanged) */
+.cell {
+  margin-left: 20px;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: #eee;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  transition: background 0.2s;
+  z-index: 2; /* Above lines */
+  position: relative; /* For z-index to work */
+}
+.cell:hover {
+  background: #ccc;
+}
+.cell img {
+  width: 55px;
+  height: 55px;
+  user-select: none;
+  pointer-events: none;
+}
+
+
+    .stored_guti {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin-top: 20px;
+      margin-left: 19px;
+      display: grid;
+      grid-template-columns: repeat(3, 70px);
+      grid-template-rows: repeat(2, 60px);
+    }
+
+    .guti {
+      
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: #eee;
+      margin: 0 5px;
+    }
+
+     .guti img {
+      width: 40px;
+      height: 40px;
+    user-select: none;
+    pointer-events: none;
+  }
